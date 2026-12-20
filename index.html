@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="logo1.png">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jesh Projects | YouTube Thumbnail Designer &amp; Video Editor</title>
+  <meta name="description" content="Jesh Projects — YouTube thumbnail design and professional video editing for creators and brands. Based in Ethiopia, working worldwide."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --gold:#C9A84C;
+      --gold-light:#E8C97A;
+      --gold-dim:#7A6230;
+      --black:#0A0A0A;
+      --surface:#111111;
+      --surface2:#1A1A1A;
+      --surface3:#222222;
+      --text:#F0EDE6;
+      --text-muted:#888580;
+      --border:rgba(201,168,76,0.18);
+    }
+    html{scroll-behavior:smooth;}
+    [id]{scroll-margin-top:72px;}
+    [hidden]{display:none !important;}
+    body{background:var(--black);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;}
+    body.no-scroll{overflow:hidden;}
+    button{font-family:'Outfit',sans-serif;}
+
+    /* FLOATING TELEGRAM */
+    .tg-floating{
+      position:fixed;bottom:25px;right:25px;width:58px;height:58px;
+      background:#0088cc;color:white;border-radius:50%;display:flex;
+      align-items:center;justify-content:center;font-size:24px;
+      z-index:9000;box-shadow:0 5px 20px rgba(0,136,204,0.4);transition:0.3s;
+      text-decoration:none;
+    }
+    .tg-floating:hover{transform:scale(1.1);}
+
+    /* SCROLL REVEAL */
+    .reveal{opacity:0;transform:translateY(30px);transition:all 0.8s ease-out;}
+    .reveal.active{opacity:1;transform:translateY(0);}
+
+    /* NAV */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:1.2rem 4rem;
+      background:rgba(10,10,10,0.85);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      border-bottom:0.5px solid var(--border);
+    }
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:3px;color:var(--gold);text-decoration:none;}
+    .nav-links{display:flex;gap:2.2rem;}
+    .nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s;}
+    .nav-links a:hover{color:var(--gold);}
+    .nav-right{display:flex;align-items:center;gap:1rem;}
+    .nav-cta{
+      display:inline-block;text-decoration:none;
+      background:var(--gold);color:var(--black);
+      padding:0.5rem 1.4rem;font-size:0.8rem;font-weight:600;
+      letter-spacing:1.5px;text-transform:uppercase;
+      border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:background 0.3s;
+    }
+    .nav-cta:hover{background:var(--gold-light);}
+    .nav-toggle{
+      display:none;background:transparent;border:0.5px solid var(--border);
+      color:var(--gold);width:2.4rem;height:2.4rem;font-size:1rem;cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;display:flex;align-items:center;justify-content:center;
+      position:relative;padding:6rem 4rem 4rem;text-align:center;overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,0.07) 0%,transparent 70%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      position:absolute;inset:0;
+      background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);
+      background-size:60px 60px;pointer-events:none;
+    }
+    .hero-tag{
+      display:inline-block;border:0.5px solid var(--gold-dim);
+      color:var(--gold);font-size:0.7rem;letter-spacing:3px;
+      text-transform:uppercase;padding:0.4rem 1.2rem;margin-bottom:2rem;
+    }
+    .hero h1{
+      font-family:'Bebas Neue',sans-serif;
+      font-size:clamp(3.5rem,9vw,7rem);
+      line-height:0.95;letter-spacing:2px;margin-bottom:1.4rem;
+    }
+    .hero h1 span{color:var(--gold);}
+    .hero-role{
+      display:flex;align-items:center;justify-content:center;gap:1.2rem;
+      font-family:'Bebas Neue',sans-serif;font-size:clamp(1.05rem,2.4vw,1.5rem);
+      letter-spacing:4px;color:var(--text);margin-bottom:1.4rem;
+    }
+    .hero-role::before,.hero-role::after{content:'';width:2.5rem;height:1px;background:var(--gold-dim);}
+    .hero-sub{
+      font-size:1rem;color:var(--text-muted);
+      max-width:600px;margin:0 auto 2.5rem;
+      line-height:1.7;font-weight:300;
+    }
+    .hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    .btn-primary,.btn-outline{display:inline-block;text-decoration:none;text-align:center;}
+    .btn-primary{
+      background:var(--gold);color:var(--black);padding:0.85rem 2.2rem;
+      font-size:0.85rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+      border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.3s;
+    }
+    .btn-primary:hover{background:var(--gold-light);}
+    .btn-outline{
+      background:transparent;color:var(--gold);padding:0.85rem 2.2rem;
+      font-size:0.85rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+      border:1px solid var(--gold-dim);cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.3s;
+    }
+    .btn-outline:hover{border-color:var(--gold);background:rgba(201,168,76,0.06);}
+    .hero-stats{
+      display:flex;gap:3rem;justify-content:center;
+      margin-top:4rem;padding-top:3rem;
+      border-top:0.5px solid var(--border);
+      flex-wrap:wrap;
+    }
+    .stat-item{text-align:center;}
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);letter-spacing:2px;}
+    .stat-label{font-size:0.7rem;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:0.2rem;}
+
+    /* MARQUEE */
+    .marquee-wrap{
+      overflow:hidden;
+      border-top:0.5px solid var(--border);
+      border-bottom:0.5px solid var(--border);
+      padding:1rem 0;background:var(--surface);
+    }
+    .marquee-track{display:flex;gap:3rem;animation:marquee 22s linear infinite;white-space:nowrap;width:max-content;}
+    .marquee-item{
+      font-family:'Bebas Neue',sans-serif;font-size:1rem;
+      letter-spacing:3px;color:var(--gold-dim);
+      display:flex;align-items:center;gap:1rem;
+    }
+    .marquee-dot{width:4px;height:4px;background:var(--gold-dim);border-radius:50%;display:inline-block;}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* SECTIONS */
+    section{padding:6rem 4rem;}
+    .section-tag{font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:2px;margin-bottom:1rem;}
+    .section-title span{color:var(--gold);}
+    .section-sub{color:var(--text-muted);font-size:0.95rem;max-width:560px;line-height:1.7;font-weight:300;}
+
+    /* SERVICES */
+    .services{background:var(--surface);}
+    .services-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:1px;margin-top:3.5rem;border:1px solid var(--border);background:var(--border);
+    }
+    .service-card{background:var(--surface2);padding:2.5rem 2rem;transition:background 0.3s;}
+    .service-card:hover{background:var(--surface3);}
+    .service-icon{font-size:1.8rem;margin-bottom:1.5rem;}
+    .service-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;margin-bottom:0.8rem;color:var(--text);}
+    .service-desc{font-size:0.85rem;color:var(--text-muted);line-height:1.7;font-weight:300;}
+    .service-link{
+      display:inline-block;margin-top:1.4rem;font-size:0.7rem;letter-spacing:2px;
+      text-transform:uppercase;color:var(--gold);text-decoration:none;
+      border-bottom:0.5px solid var(--gold-dim);padding-bottom:2px;transition:all 0.3s;
+    }
+    .service-link:hover{color:var(--gold-light);border-color:var(--gold-light);}
+
+    /* WORK INTRO + TABS */
+    .work-intro{padding:6rem 4rem 1rem;}
+    .work-tabs{
+      display:flex;gap:0.3rem;flex-wrap:wrap;margin-top:2.2rem;
+      border-bottom:0.5px solid var(--border);
+    }
+    .work-tab{
+      background:transparent;border:none;border-bottom:2px solid transparent;
+      color:var(--text-muted);padding:0.9rem 1.4rem;margin-bottom:-0.5px;
+      font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:2px;
+      cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:0.6rem;
+    }
+    .work-tab i{font-size:0.85rem;}
+    .work-tab:hover{color:var(--text);}
+    .work-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+
+    .work-panel{padding:4rem 4rem 3rem;}
+    .panel-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+    .panel-head .section-title{margin-bottom:0;}
+    .panel-head .section-sub{margin-top:0.8rem;}
+
+    /* FILTER CHIPS */
+    .portfolio-filters{display:flex;gap:0.5rem;flex-wrap:wrap;}
+    .filter-btn{
+      background:transparent;border:0.5px solid var(--border);
+      color:var(--text-muted);padding:0.4rem 1.2rem;
+      font-size:0.75rem;letter-spacing:1.5px;text-transform:uppercase;
+      cursor:pointer;font-family:'Outfit',sans-serif;transition:all 0.3s;
+    }
+    .filter-btn.active,.filter-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.06);}
+
+    /* THUMBNAIL GRID */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+    .port-item{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface2);cursor:zoom-in;}
+    .port-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+    .port-item:hover img{transform:scale(1.06);}
+    .port-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 55%);
+      opacity:0;transition:opacity 0.3s;
+      display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;pointer-events:none;
+    }
+    .port-item:hover .port-overlay{opacity:1;}
+    .port-client{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;}
+    .port-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;color:var(--text);}
+
+    /* PROMO GRID — square ratio */
+    .promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+    .promo-item{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--surface2);cursor:zoom-in;}
+    .promo-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;}
+    .promo-item:hover img{transform:scale(1.06);}
+    .promo-item .port-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,transparent 55%);opacity:0;transition:opacity 0.3s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;}
+    .promo-item:hover .port-overlay{opacity:1;}
+
+    /* VIDEO SHOWCASE */
+    .video-panel{
+      background:var(--surface);
+      border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);
+      padding:5rem 4rem;
+    }
+    .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 1.5rem;}
+    .video-card{display:flex;flex-direction:column;}
+    .video-thumb{
+      position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;
+      background:linear-gradient(135deg,#161616,#0d0d0d);
+      border:0.5px solid var(--border);cursor:pointer;padding:0;color:inherit;
+      transition:border-color 0.4s;
+    }
+    .video-thumb:hover,.video-thumb:focus-visible{border-color:var(--gold);outline:none;}
+    .video-thumb > img,.video-thumb > video{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      transition:transform 0.7s ease,filter 0.4s;pointer-events:none;
+    }
+    .video-thumb:hover > img,.video-thumb:hover > video{transform:scale(1.05);}
+    .video-fallback{
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:0.6rem;color:var(--gold-dim);font-size:1.6rem;
+    }
+    .video-fallback small{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.65rem;color:var(--text-muted);letter-spacing:0.5px;padding:0 1rem;text-align:center;word-break:break-all;}
+    .video-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 45%);pointer-events:none;transition:background 0.4s;}
+    .video-thumb:hover .video-shade{background:linear-gradient(to top,rgba(0,0,0,0.7) 0%,rgba(0,0,0,0.15) 60%);}
+    .video-badge{
+      position:absolute;top:0.8rem;left:0.8rem;z-index:2;
+      background:rgba(10,10,10,0.75);border:0.5px solid var(--gold-dim);color:var(--gold);
+      font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;padding:0.25rem 0.6rem;
+    }
+    .video-ph{
+      position:absolute;top:0.8rem;right:0.8rem;z-index:2;
+      background:var(--gold);color:var(--black);font-size:0.6rem;font-weight:600;
+      letter-spacing:2px;text-transform:uppercase;padding:0.25rem 0.6rem;
+    }
+    .video-dur{
+      position:absolute;bottom:0.8rem;right:0.8rem;z-index:2;
+      background:rgba(10,10,10,0.8);color:var(--text);font-size:0.7rem;letter-spacing:1px;padding:0.15rem 0.5rem;
+    }
+    .video-play{
+      position:absolute;top:50%;left:50%;z-index:2;
+      width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(10,10,10,0.6);border:1px solid var(--gold);color:var(--gold);
+      font-size:1.05rem;padding-left:3px;
+      transition:transform 0.35s,background 0.35s,color 0.35s;
+    }
+    .video-thumb:hover .video-play,.video-thumb:focus-visible .video-play{transform:scale(1.12);background:var(--gold);color:var(--black);}
+    .video-info{padding-top:1rem;}
+    .video-name{font-size:1.05rem;font-weight:500;letter-spacing:0.3px;color:var(--text);margin-bottom:0.35rem;transition:color 0.3s;}
+    .video-card:hover .video-name{color:var(--gold);}
+    .video-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.6;font-weight:300;}
+    .video-empty{color:var(--text-muted);font-size:0.9rem;grid-column:1/-1;padding:2rem 0;}
+
+    /* VIDEO MODAL */
+    .vmodal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:1.5rem;}
+    .vmodal.open{display:flex;}
+    .vmodal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.92);}
+    .vmodal-box{position:relative;width:min(1100px,100%);}
+    .vmodal-close{
+      position:absolute;top:-2.8rem;right:0;background:transparent;border:none;
+      color:var(--text);font-size:2rem;line-height:1;cursor:pointer;transition:color 0.3s;
+    }
+    .vmodal-close:hover{color:var(--gold);}
+    .vmodal-stage{position:relative;background:#000;border:0.5px solid var(--border);aspect-ratio:16/9;max-height:76vh;margin:0 auto;display:flex;align-items:center;justify-content:center;}
+    .vmodal-stage iframe{width:100%;height:100%;border:0;background:#000;display:block;}
+    .vm-yt{
+      display:inline-block;margin-top:0.5rem;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;
+      color:var(--text-muted);text-decoration:none;transition:color 0.3s;
+    }
+    .vm-yt:hover{color:var(--gold);}
+    .vm-yt i{margin-right:0.4rem;}
+    .vmodal-error{
+      position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:2rem;gap:0.6rem;color:var(--text-muted);font-size:0.9rem;background:#0b0b0b;
+    }
+    .vmodal-error i{font-size:2rem;color:var(--gold-dim);}
+    .vmodal-error code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--gold);font-size:0.8rem;word-break:break-all;}
+    .vmodal-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1rem;}
+    .vm-cat{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:0.3rem;}
+    .vm-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;}
+    .vmodal-nav{display:flex;gap:0.5rem;flex-shrink:0;}
+    .vmodal-nav button{
+      width:2.6rem;height:2.6rem;background:transparent;border:0.5px solid var(--gold-dim);
+      color:var(--gold);cursor:pointer;transition:all 0.3s;font-size:0.9rem;
+    }
+    .vmodal-nav button:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);}
+
+    /* IMAGE LIGHTBOX */
+    .lightbox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.94);display:none;align-items:center;justify-content:center;padding:1.5rem;cursor:zoom-out;}
+    .lightbox.open{display:flex;}
+    .lightbox img{max-width:100%;max-height:92vh;object-fit:contain;border:0.5px solid var(--border);}
+
+    /* ABOUT */
+    .about{background:var(--surface);}
+    .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+    .about-frame{
+      border:1px solid var(--border);padding:3rem;
+      background:var(--surface2);position:relative;
+    }
+    .about-frame::before{
+      content:'';position:absolute;
+      top:-8px;left:-8px;right:8px;bottom:8px;
+      border:1px solid var(--gold-dim);z-index:-1;
+    }
+    .about-name{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:3px;color:var(--gold);line-height:1;}
+    .about-role{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-top:0.5rem;}
+    .about-divider{width:40px;height:1px;background:var(--gold-dim);margin:1.5rem 0;}
+    .about-brand{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--gold-dim);}
+    .about-text{font-size:0.95rem;color:var(--text-muted);line-height:1.8;font-weight:300;margin-bottom:1.2rem;}
+    .skills-list{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem;}
+    .skill-tag{border:0.5px solid var(--border);color:var(--text-muted);font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.35rem 0.9rem;}
+
+    /* PROCESS */
+    .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:3.5rem;position:relative;}
+    .process-steps::before{
+      content:'';position:absolute;
+      top:1.5rem;left:12.5%;right:12.5%;
+      height:0.5px;background:var(--border);
+    }
+    .process-step{text-align:center;padding:0 1rem;}
+    .step-num{
+      width:3rem;height:3rem;border:0.5px solid var(--gold-dim);
+      display:flex;align-items:center;justify-content:center;
+      margin:0 auto 1.5rem;font-family:'Bebas Neue',sans-serif;
+      font-size:1.1rem;color:var(--gold);background:var(--black);position:relative;z-index:1;
+    }
+    .step-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;margin-bottom:0.5rem;}
+    .step-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.6;font-weight:300;}
+
+    /* CONTACT */
+    .contact{background:var(--surface);}
+    .contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;}
+    .contact-info{display:flex;flex-direction:column;gap:2rem;margin-top:2rem;}
+    .contact-item{display:flex;align-items:flex-start;gap:1rem;}
+    .contact-icon{
+      width:2.5rem;height:2.5rem;border:0.5px solid var(--gold-dim);
+      display:flex;align-items:center;justify-content:center;
+      color:var(--gold);font-size:1rem;flex-shrink:0;
+    }
+    .contact-label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.3rem;}
+    .contact-val{font-size:0.9rem;color:var(--text);}
+
+    /* FORM */
+    .contact-form{display:flex;flex-direction:column;gap:0.9rem;margin-top:2rem;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .form-label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.35rem;display:block;}
+    .form-input{
+      width:100%;
+      background:var(--surface2);border:0.5px solid var(--border);
+      color:var(--text);padding:0.8rem 1rem;
+      font-size:0.9rem;font-family:'Outfit',sans-serif;
+      outline:none;transition:border-color 0.3s;
+    }
+    .form-input:focus{border-color:var(--gold-dim);}
+    .form-input::placeholder{color:var(--text-muted);opacity:0.5;}
+    textarea.form-input{resize:vertical;min-height:110px;}
+    select.form-input option{background:#1a1a1a;}
+
+    /* SUBMIT STATES */
+    #submit-btn{
+      width:100%;padding:1rem;
+      background:var(--gold);color:var(--black);
+      font-size:0.85rem;font-weight:600;
+      letter-spacing:1.5px;text-transform:uppercase;
+      border:none;cursor:pointer;
+      font-family:'Outfit',sans-serif;transition:all 0.3s;
+      margin-top:0.5rem;
+    }
+    #submit-btn:hover:not(:disabled){background:var(--gold-light);}
+    #submit-btn:disabled{opacity:0.6;cursor:not-allowed;}
+    .form-success{
+      display:none;text-align:center;padding:2rem;
+      border:0.5px solid var(--gold-dim);background:rgba(201,168,76,0.05);
+    }
+    .form-success .success-icon{font-size:2.5rem;margin-bottom:1rem;}
+    .form-success h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;color:var(--gold);margin-bottom:0.5rem;}
+    .form-success p{font-size:0.85rem;color:var(--text-muted);}
+
+    /* FOOTER */
+    footer{
+      padding:2rem 4rem;border-top:0.5px solid var(--border);
+      display:flex;justify-content:space-between;align-items:center;
+      background:#0a0a0a;
+    }
+    .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:var(--gold);}
+    .footer-copy{font-size:0.75rem;color:var(--text-muted);}
+
+    /* TOUCH: no hover, so keep captions visible */
+    @media(hover:none){
+      .port-overlay{opacity:1;background:linear-gradient(to top,rgba(0,0,0,0.75) 0%,transparent 40%);}
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){
+      .video-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem;}
+      .nav-toggle{display:block;}
+      .nav-links{
+        display:none;position:absolute;top:100%;left:0;right:0;
+        flex-direction:column;gap:0;background:rgba(10,10,10,0.97);
+        border-bottom:0.5px solid var(--border);
+      }
+      .nav-links.open{display:flex;}
+      .nav-links a{padding:1rem 1.5rem;border-top:0.5px solid var(--border);}
+      section{padding:4rem 1.5rem;}
+      .work-intro{padding:4rem 1.5rem 1rem;}
+      .work-panel{padding:3rem 1.5rem 2rem;}
+      .video-panel{padding:3.5rem 1.5rem;}
+      .hero{padding:5rem 1.5rem 3rem;}
+      .hero-stats{gap:1.5rem;}
+      .portfolio-grid,.promo-grid{grid-template-columns:repeat(2,1fr);}
+      .about-inner,.contact-inner{grid-template-columns:1fr;}
+      .process-steps{grid-template-columns:repeat(2,1fr);row-gap:2.5rem;}
+      .process-steps::before{display:none;}
+      .form-row{grid-template-columns:1fr;}
+      footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem;}
+    }
+    @media(max-width:640px){
+      .video-grid{grid-template-columns:1fr;}
+      .work-tab{padding:0.8rem 0.9rem;font-size:1.05rem;}
+      .nav-cta{padding:0.45rem 1rem;}
+      .hero-role::before,.hero-role::after{width:1.2rem;}
+      .vmodal{padding:0.8rem;}
+      .vm-title{font-size:1.2rem;}
+    }
+    @media(max-width:480px){
+      .portfolio-grid,.promo-grid{grid-template-columns:1fr;}
+      .hero h1{font-size:3rem;}
+      .hero-stats{gap:1rem;}
+      .stat-num{font-size:1.6rem;}
+      .about-frame{padding:2rem 1.5rem;}
+      .process-steps{grid-template-columns:1fr;}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto;}
+      .marquee-track{animation:none;}
+      .reveal{transition:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- FLOATING TELEGRAM -->
+<a href="https://t.me/Yishrun" target="_blank" rel="noopener" class="tg-floating" title="Message on Telegram">
+  <i class="fab fa-telegram-plane"></i>
+</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">JESH</a>
+  <div class="nav-links" id="nav-links">
+    <a href="#services">Services</a>
+    <a href="#thumbnails">Thumbnails</a>
+    <a href="#video">Video Editing</a>
+    <a href="#promo">Promo</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Hire Me</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero reveal" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-tag">
+      <i class="fas fa-circle" style="font-size:7px;margin-right:6px;"></i>Available for Projects
+    </div>
+    <h1>WIN THE <span>CLICK.</span><br>KEEP THE <span>WATCH.</span></h1>
+    <div class="hero-role">YouTube Thumbnail Designer &amp; Video Editor</div>
+    <p class="hero-sub">I'm Yishrun Legesse. I design thumbnails that make people stop scrolling, and edit videos that make them stay until the end. Visual storytelling for creators and brands. Based in Ethiopia. Working worldwide.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#portfolio">View My Work</a>
+      <a class="btn-outline" href="#contact">Start a Project</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">6+</div><div class="stat-label">Clients Served</div></div>
+      <div class="stat-item"><div class="stat-num">25+</div><div class="stat-label">Thumbnails Delivered</div></div>
+      <div class="stat-item"><div class="stat-num">48H</div><div class="stat-label">Avg Turnaround</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">YouTube Thumbnails<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Video Editing<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brand Identity<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Social Media Graphics<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Channel Branding<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Promotional Design<span class="marquee-dot"></span></span>
+    <span class="marquee-item">YouTube Thumbnails<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Video Editing<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brand Identity<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Social Media Graphics<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Channel Branding<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Promotional Design<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="section-tag">What I Offer</div>
+  <div class="section-title">SERVICES <span>BUILT</span> FOR GROWTH</div>
+  <p class="section-sub">Two core crafts, one creative studio. Everything your channel or brand needs to look sharp and hold attention.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🎯</div>
+      <div class="service-name">YouTube Thumbnail Design</div>
+      <div class="service-desc">High-impact thumbnails engineered to stop the scroll and earn the click, built on color psychology, bold composition, and your channel's niche.</div>
+      <a class="service-link" href="#thumbnails">See thumbnails →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎬</div>
+      <div class="service-name">Professional Video Editing</div>
+      <div class="service-desc">Story-driven edits with tight pacing, clean cuts, sound design, and color that keep viewers watching, from long-form YouTube to short-form clips.</div>
+      <a class="service-link" href="#video">Watch edits →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📺</div>
+      <div class="service-name">Channel Branding</div>
+      <div class="service-desc">A complete visual identity for your YouTube channel: banner, thumbnail templates, and end screens built for instant recognition.</div>
+      <a class="service-link" href="#contact">Get a quote →</a>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📣</div>
+      <div class="service-name">Promotional Graphics</div>
+      <div class="service-desc">Event posters, menus, business promotions, and social media creatives for brands that want to stand out in any feed.</div>
+      <a class="service-link" href="#promo">See promo work →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WORK INTRO + CATEGORY NAVIGATION -->
+<section class="work-intro reveal" id="portfolio">
+  <div class="section-tag">Selected Work</div>
+  <div class="section-title">THE <span>PORTFOLIO</span></div>
+  <p class="section-sub">Thumbnails that earn the click, edits that earn the watch time, and promotional design for brands. Pick a category or view it all.</p>
+  <div class="work-tabs" id="work-tabs">
+    <button class="work-tab active" data-work="all" aria-pressed="true">All Work</button>
+    <button class="work-tab" data-work="thumbnails" aria-pressed="false"><i class="fas fa-image"></i>Thumbnail Design</button>
+    <button class="work-tab" data-work="video" aria-pressed="false"><i class="fas fa-film"></i>Video Editing</button>
+    <button class="work-tab" data-work="promo" aria-pressed="false"><i class="fas fa-bullhorn"></i>Promotional Design</button>
+  </div>
+</section>
+
+<!-- PORTFOLIO — THUMBNAILS -->
+<section id="thumbnails" class="work-panel reveal" data-category="thumbnails">
+  <div class="panel-head">
+    <div>
+      <div class="section-tag">Thumbnail Design</div>
+      <div class="section-title">YOUTUBE <span>THUMBNAILS</span></div>
+    </div>
+  </div>
+  <div class="portfolio-grid">
+    <div class="port-item"><img src="work/6 ወር crf.png" alt="Ethio Computer School" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Ethio Computer School</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/rabin 2nd option mall crf33.jpg" alt="Backeys Travel" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Backeys Travel</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/mekfel gemere crf.png" alt="Ethio Computer School 2" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Ethio Computer School</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/rabin iphone video crf222.jpg" alt="Feril Mad World" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Feril Mad World</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/rabin edmonton mall video crf 22.jpg" alt="Podcast Thumbnail" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Podcast</div><div class="port-title">Podcast Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/FERIL.png" alt="Feril Mad World 2" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Feril Mad World</div><div class="port-title">Series Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/2nd feril project sttg crf.jpg" alt="Feril Mad World 3" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Feril Mad World</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/rabin 2nd option iphone video crf22.jpg " alt="Alatu Lay" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Alatu Lay Channel</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/final food challenge thumbnail crf.jpg" alt="Food Challenge" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Feril Mad World</div><div class="port-title">Food Challenge Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/feril snow bar video crf44.jpg" alt="Alatu Lay 2" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Alatu Lay Channel</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/temari work crf.png" alt="Yonas Moh" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Yonas Moh</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/IMG_20251130_103434_918.png" alt="Alatu Lay 3" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Alatu Lay Channel</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/DELALA 2.jpg" alt="Huhu Media" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Huhu Media</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/ናቲ thum.jpg" alt="Nati" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Nati</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/moh 1.jpg" alt="Yonas Moh 2" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Yonas Moh</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/jara ad.png" alt="Jara Podcast" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Jara &amp; Jeruka</div><div class="port-title">Podcast Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/donald fin.jpg" alt="Business" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Business</div><div class="port-title">Business Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/battle.jpg" alt="Boxing" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Sports</div><div class="port-title">Boxing Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/big 1.jpg" alt="Big Habesha" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Big Habesha</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/tidar 3.jpg" alt="Alatu Lay 4" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Alatu Lay Channel</div><div class="port-title">YouTube Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/china.jpg" alt="News" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">News</div><div class="port-title">News Thumbnail</div></div></div>
+    <div class="port-item"><img src="work/yhuda 21.jpg" alt="Alatu Lay 5" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Alatu Lay Channel</div><div class="port-title">YouTube Thumbnail</div></div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO — VIDEO EDITING SHOWCASE -->
+<section id="video" class="work-panel video-panel reveal" data-category="video">
+  <div class="panel-head">
+    <div>
+      <div class="section-tag">Video Editing</div>
+      <div class="section-title">VIDEO EDITING <span>SHOWCASE</span></div>
+      <p class="section-sub">Story-first edits built around pacing, rhythm, and clarity. From long-form YouTube to punchy short-form, every cut has a reason. Press play to watch.</p>
+    </div>
+    <div class="portfolio-filters" id="video-filters"></div>
+  </div>
+  <div class="video-grid" id="video-grid"></div>
+</section>
+
+<!-- PORTFOLIO — PROMO / DIGITAL WORK -->
+<section id="promo" class="work-panel reveal" data-category="promo">
+  <div class="panel-head">
+    <div>
+      <div class="section-tag">Digital &amp; Promo</div>
+      <div class="section-title">PROMOTION <span>WORK</span></div>
+    </div>
+  </div>
+  <div class="promo-grid">
+    <div class="promo-item"><img src="work/lamberet-project.jpg" alt="Lamberet Project" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Brand Promotion</div><div class="port-title">Promotional Design</div></div></div>
+    <div class="promo-item"><img src="work/salon 6.jpg" alt="Salon" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Salon</div><div class="port-title">Promotional Design</div></div></div>
+    <div class="promo-item"><img src="work/YABU MENU 2.jpg" alt="Yabu Menu" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Yabu</div><div class="port-title">Menu Design</div></div></div>
+    <div class="promo-item"><img src="work/dagi.jpg" alt="Dagi Podcast" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Podcast</div><div class="port-title">Promo Graphic</div></div></div>
+    <div class="promo-item"><img src="work/NESHI SHOP1.jpg" alt="Neshi Shop" loading="lazy" decoding="async"/><div class="port-overlay"><div class="port-client">Neshi Shop</div><div class="port-title">Promotional Design</div></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="about-frame">
+        <div class="about-name">YISHRUN<br>LEGESSE</div>
+        <div class="about-role">Graphic Designer &amp; Video Editor</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.8rem;display:flex;align-items:center;gap:0.5rem;">
+          <i class="fas fa-map-marker-alt" style="color:var(--gold);font-size:0.75rem;"></i> Ethiopia — Working Worldwide
+        </div>
+        <div class="about-divider"></div>
+        <div class="about-brand">JESH PROJECTS</div>
+        <div class="about-divider"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div><div style="font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);">Speciality</div><div style="font-size:0.85rem;margin-top:0.3rem;">Thumbnails &amp; Video Editing</div></div>
+          <!-- TIP: add your video editing software here, e.g. "Adobe Photoshop, Premiere Pro" -->
+          <div><div style="font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);">Tools</div><div style="font-size:0.85rem;margin-top:0.3rem;">Adobe Photoshop</div></div>
+          <div><div style="font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);">Turnaround</div><div style="font-size:0.85rem;margin-top:0.3rem;">48 Hours (Thumbnails)</div></div>
+          <div><div style="font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);">Languages</div><div style="font-size:0.85rem;margin-top:0.3rem;">EN / አማርኛ</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">About Me</div>
+      <div class="section-title">THE CREATIVE<br>BEHIND <span>JESH</span></div>
+      <p class="about-text">I'm Yishrun Legesse, a graphic designer, video editor, and Software Engineering student based in Ethiopia. I founded Jesh Projects to help YouTube creators and Ethiopian businesses improve how they look and how they tell their stories, through compelling thumbnails and engaging video editing.</p>
+      <p class="about-text">My work sits at the intersection of data-driven design and cinematic aesthetics. A thumbnail wins the click; the edit earns the watch time. I treat them as one system, built around creator psychology, viewer behavior, and what makes someone stop scrolling and keep watching.</p>
+      <p class="about-text">What sets me apart: I combine design instincts with technical coding skills. I don't just make things look good, I make them perform.</p>
+      <div class="skills-list">
+        <span class="skill-tag">Adobe Photoshop</span>
+        <span class="skill-tag">Thumbnail Design</span>
+        <span class="skill-tag">Video Editing</span>
+        <span class="skill-tag">Brand Strategy</span>
+        <span class="skill-tag">CTR Optimization</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="reveal" style="padding:6rem 4rem;">
+  <div style="text-align:center;max-width:500px;margin:0 auto 1rem;">
+    <div class="section-tag">How It Works</div>
+    <div class="section-title">THE <span>PROCESS</span></div>
+  </div>
+  <div class="process-steps">
+    <div class="process-step"><div class="step-num">01</div><div class="step-title">Brief</div><div class="step-desc">Share your idea, footage or channel niche, and reference styles. The clearer the brief, the sharper the result.</div></div>
+    <div class="process-step"><div class="step-num">02</div><div class="step-title">Concept</div><div class="step-desc">I plan the creative direction: layout and color psychology for thumbnails, pacing and story structure for edits.</div></div>
+    <div class="process-step"><div class="step-num">03</div><div class="step-title">Create</div><div class="step-desc">Thumbnails delivered within 48 hours, export-ready in the formats you need. Video timelines are agreed per project.</div></div>
+    <div class="process-step"><div class="step-num">04</div><div class="step-title">Refine</div><div class="step-desc">Two rounds of revisions included. We don't stop until you're confident it will perform.</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-tag">Get In Touch</div>
+      <div class="section-title">LET'S BUILD<br>SOMETHING <span>GREAT</span></div>
+      <p class="section-sub">Ready to grow your channel? I take on a limited number of projects each month to ensure every client gets my full attention.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-label">Email</div><div class="contact-val">yishrunlegesse@gmail.com</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div><div class="contact-label">Phone / WhatsApp</div><div class="contact-val">+251 975 335 963</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-telegram-plane"></i></div>
+          <div><div class="contact-label">Telegram</div><div class="contact-val">@Yishrun</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="contact-label">Location</div><div class="contact-val">Ethiopia — Remote Worldwide</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM WITH FORMSPREE -->
+    <div>
+      <div class="section-tag" style="margin-top:2rem;">Send a Request</div>
+
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/mnjwzdbg" method="POST">
+        <input type="hidden" name="_subject" value="New Project Request — Jesh Projects Portfolio"/>
+
+        <div class="form-row">
+          <div>
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-input" placeholder="Your name" required/>
+          </div>
+          <div>
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-input" placeholder="your@email.com" required/>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label">Service</label>
+          <select name="service" class="form-input">
+            <option value="">Select a service</option>
+            <option>YouTube Thumbnail</option>
+            <option>Video Editing</option>
+            <option>Channel Branding Package</option>
+            <option>Promotional Design</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label">Message</label>
+          <textarea name="message" class="form-input" placeholder="Tell me about your project, channel niche, and deadline..." required></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">Send Request →</button>
+      </form>
+
+      <!-- SUCCESS MESSAGE (hidden by default) -->
+      <div class="form-success" id="form-success">
+        <div class="success-icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. I'll reply within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JESH PROJECTS</div>
+  <div class="footer-copy">© 2026 Jesh Projects — Ethiopia. All Rights Reserved.</div>
+</footer>
+
+<!-- VIDEO PLAYER MODAL -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="vmodal-backdrop" data-close></div>
+  <div class="vmodal-box">
+    <button class="vmodal-close" aria-label="Close video" data-close>&times;</button>
+    <div class="vmodal-stage">
+      <iframe id="vplayer" src="about:blank" title="Video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="vmodal-error" id="verror" hidden>
+        <i class="fas fa-film"></i>
+        <div>This project doesn't have a YouTube link yet.</div>
+        <div>Add its video ID or URL in the <code>VIDEO_PROJECTS</code> list in <code>index.html</code>.</div>
+      </div>
+    </div>
+    <div class="vmodal-meta">
+      <div>
+        <div class="vm-cat" id="vcat"></div>
+        <div class="vm-title" id="vtitle"></div>
+        <a class="vm-yt" id="vyt" href="#" target="_blank" rel="noopener"><i class="fab fa-youtube"></i>Watch on YouTube</a>
+      </div>
+      <div class="vmodal-nav">
+        <button id="vprev" aria-label="Previous video"><i class="fas fa-chevron-left"></i></button>
+        <button id="vnext" aria-label="Next video"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox"><img id="lightbox-img" alt=""/></div>
+
+<!-- SCRIPTS -->
+<script>
+  /* =====================================================================
+     VIDEO PROJECTS — EDIT THIS LIST TO ADD / CHANGE YOUR VIDEOS
+     ---------------------------------------------------------------------
+     youtube     : your YouTube video ID or the full link. All of these work:
+                     'dQw4w9WgXcQ'
+                     'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+                     'https://youtu.be/dQw4w9WgXcQ'
+                     'https://www.youtube.com/shorts/dQw4w9WgXcQ'
+     title       : name shown on the card and in the player
+     category    : filter label (e.g. 'YouTube Edit', 'Short-Form', 'Promo Video')
+     description : one short line under the title
+     duration    : (optional) e.g. '2:15'
+     poster      : (optional) your own cover image path. Leave '' and the
+                   card automatically uses the video's YouTube thumbnail.
+     placeholder : true shows a "Placeholder" tag. DELETE this property
+                   once you have added the real YouTube link.
+     ===================================================================== */
+  const VIDEO_PROJECTS = [
+    { youtube:'HV96RQF5ajU', title:'west edmonton mall — caddis tube', category:'YouTube Edit', description:'Replace with a one-line description of this edit.', duration:'', poster:'', placeholder:true },
+    { youtube:'0F_-BFlkeGI', title:'travel on edmonton city — caddis tube', category:'YouTube Edit', description:'Replace with a one-line description of this edit.', duration:'', poster:'', placeholder:true },
+    { youtube:'wb882GreyRM', title:'i bought i phone 18 promax — caddis tube', duration:'', poster:'', placeholder:true },
+   
+  ];
+
+  /* ---------- helpers ---------- */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* Accepts a bare 11-character ID or any common YouTube URL; returns the ID or '' */
+  function ytId(input){
+    const s = String(input || '').trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+    const m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+  VIDEO_PROJECTS.forEach(v => { v.id = ytId(v.youtube); });
+
+  /* ---------- FORMSPREE SUBMIT (unchanged) ---------- */
+  const form = document.getElementById('contact-form');
+  const btn = document.getElementById('submit-btn');
+  const successBox = document.getElementById('form-success');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    btn.innerText = 'Sending...';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(response => {
+      if (response.ok) {
+        form.style.display = 'none';
+        successBox.style.display = 'block';
+      } else {
+        alert('Oops! Something went wrong. Please email me directly at yishrunlegesse@gmail.com');
+        btn.disabled = false;
+        btn.innerText = 'Send Request →';
+      }
+    })
+    .catch(() => {
+      alert('Network error. Please try again or email me directly.');
+      btn.disabled = false;
+      btn.innerText = 'Send Request →';
+    });
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('active');
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  /* ---------- MOBILE MENU ---------- */
+  const navLinks = document.getElementById('nav-links');
+  const navToggle = document.getElementById('nav-toggle');
+  function closeMenu(){ navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* ---------- WORK CATEGORY NAVIGATION ---------- */
+  const workTabs = document.querySelectorAll('.work-tab');
+  const workPanels = document.querySelectorAll('.work-panel');
+
+  function setWork(filter){
+    workPanels.forEach(p => {
+      const show = filter === 'all' || p.dataset.category === filter;
+      p.hidden = !show;
+      if (show) p.classList.add('active');
+    });
+    workTabs.forEach(t => {
+      const on = t.dataset.work === filter;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  workTabs.forEach(t => t.addEventListener('click', () => setWork(t.dataset.work)));
+
+  /* Any in-page link: reveal the target panel if it's currently filtered out, then scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      if (target.classList.contains('work-panel') && target.hidden) setWork(target.dataset.category);
+      closeMenu();
+      target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- VIDEO GALLERY ---------- */
+  const vGrid = document.getElementById('video-grid');
+  const vFilters = document.getElementById('video-filters');
+  let vCategory = 'All';
+  let vList = [];
+
+  function buildVideoFilters(){
+    const cats = ['All', ...new Set(VIDEO_PROJECTS.map(v => v.category))];
+    vFilters.innerHTML = cats.map(c =>
+      `<button class="filter-btn${c === vCategory ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+    ).join('');
+    vFilters.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => {
+      vCategory = b.dataset.cat;
+      vFilters.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('active', x === b));
+      renderVideos();
+    }));
+  }
+
+  function renderVideos(){
+    vList = VIDEO_PROJECTS.filter(v => vCategory === 'All' || v.category === vCategory);
+    if (!vList.length){ vGrid.innerHTML = '<p class="video-empty">No videos in this category yet.</p>'; return; }
+    vGrid.innerHTML = vList.map((v, i) => {
+      const thumb = v.poster || (v.id ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : '');
+      const media = thumb
+        ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+        : '';
+      return `
+        <article class="video-card">
+          <button class="video-thumb" type="button" data-index="${i}" aria-label="Play ${esc(v.title)}">
+            <span class="video-fallback"><i class="fab fa-youtube"></i><small>${v.id ? '' : 'Add YouTube link'}</small></span>
+            ${media}
+            <span class="video-shade"></span>
+            <span class="video-badge">${esc(v.category)}</span>
+            ${v.placeholder ? '<span class="video-ph">Placeholder</span>' : ''}
+            ${v.duration ? `<span class="video-dur">${esc(v.duration)}</span>` : ''}
+            <span class="video-play"><i class="fas fa-play"></i></span>
+          </button>
+          <div class="video-info">
+            <h3 class="video-name" style="font-weight:500;">${esc(v.title)}</h3>
+            <p class="video-desc">${esc(v.description || '')}</p>
+          </div>
+        </article>`;
+    }).join('');
+    vGrid.querySelectorAll('.video-thumb').forEach(b => b.addEventListener('click', () => openVideo(+b.dataset.index, b)));
+  }
+
+  /* ---------- VIDEO MODAL PLAYER ---------- */
+  const vmodal = document.getElementById('vmodal');
+  const player = document.getElementById('vplayer');
+  const verror = document.getElementById('verror');
+  const vyt = document.getElementById('vyt');
+  const vcat = document.getElementById('vcat');
+  const vtitle = document.getElementById('vtitle');
+  const vprev = document.getElementById('vprev');
+  const vnext = document.getElementById('vnext');
+  let vIndex = 0, lastFocus = null;
+
+  function loadVideo(i){
+    const v = vList[i];
+    if (!v) return;
+    vIndex = i;
+    vcat.textContent = v.category;
+    vtitle.textContent = v.title;
+    vprev.hidden = vnext.hidden = vList.length < 2;
+    if (v.id){
+      verror.hidden = true;
+      vyt.hidden = false;
+      vyt.href = 'https://www.youtube.com/watch?v=' + v.id;
+      player.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    } else {
+      verror.hidden = false;
+      vyt.hidden = true;
+      player.src = 'about:blank';
+    }
+  }
+  function openVideo(i, trigger){
+    lastFocus = trigger || null;
+    vmodal.classList.add('open');
+    document.body.classList.add('no-scroll');
+    loadVideo(i);
+  }
+  function closeVideo(){
+    if (!vmodal.classList.contains('open')) return;
+    player.src = 'about:blank';
+    vmodal.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    if (lastFocus) lastFocus.focus();
+  }
+  vmodal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeVideo));
+  vprev.addEventListener('click', () => loadVideo((vIndex - 1 + vList.length) % vList.length));
+  vnext.addEventListener('click', () => loadVideo((vIndex + 1) % vList.length));
+
+  /* ---------- IMAGE LIGHTBOX ---------- */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.port-item img, .promo-item img').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+      document.body.classList.add('no-scroll');
+    });
+  });
+  function closeLightbox(){ lightbox.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+  lightbox.addEventListener('click', closeLightbox);
+
+  /* ---------- KEYBOARD ---------- */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ closeVideo(); closeLightbox(); closeMenu(); }
+    if (vmodal.classList.contains('open') && vList.length > 1){
+      if (e.key === 'ArrowLeft') vprev.click();
+      if (e.key === 'ArrowRight') vnext.click();
+    }
+  });
+
+  /* ---------- INIT ---------- */
+  buildVideoFilters();
+  renderVideos();
+</script>
+
+</body>
+</html>
